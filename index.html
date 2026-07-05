@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>MM99 - Cây Lì Xì May Mắn</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-light"></div>
+  <div class="coin-bg" id="coinBg"></div>
+
+  <main class="app">
+    <header class="hero-head">
+      <img class="logo" src="logo.png" alt="MM99" />
+      <div class="title-wrap">
+        <h1>CÂY LÌ XÌ MAY MẮN</h1>
+        <p>Rung cây nhận lộc - Mở bao lì xì nhận thưởng</p>
+      </div>
+    </header>
+
+    <section class="top-panel">
+      <div class="mini-card">
+        <span>ID thiết bị</span>
+        <b id="deviceId">--</b>
+      </div>
+      <div class="mini-card remain-card">
+        <span>Lượt còn lại hôm nay</span>
+        <b><em id="remainCount">2</em>/2</b>
+      </div>
+      <div class="mini-card">
+        <span>Thời gian hiện tại</span>
+        <b id="nowTime">--</b>
+      </div>
+      <div class="mini-card code-card">
+        <span>Mã xác minh</span>
+        <b id="verifyCode">--</b>
+      </div>
+    </section>
+
+    <section class="game-card">
+      <div class="notice">Chọn nút <b>LẮC CÂY</b> hoặc nhấn vào bao lì xì trên cây</div>
+
+      <div class="tree-stage" id="treeStage">
+        <div class="sun-glow"></div>
+        <div class="wind-lines"><i></i><i></i><i></i><i></i></div>
+
+        <div class="gold-tree" id="goldTree">
+          <div class="canopy" id="canopy"></div>
+
+          <svg class="branch-svg" viewBox="0 0 900 720" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <defs>
+              <linearGradient id="goldStroke" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0" stop-color="#fff2a7"/>
+                <stop offset=".35" stop-color="#ffc845"/>
+                <stop offset=".7" stop-color="#b65d00"/>
+                <stop offset="1" stop-color="#fff0a0"/>
+              </linearGradient>
+              <filter id="branchGlow">
+                <feGaussianBlur stdDeviation="5" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <g fill="none" stroke="url(#goldStroke)" stroke-linecap="round" filter="url(#branchGlow)">
+              <path class="trunk-line" d="M450 675 C438 575 432 500 452 415 C465 360 455 310 450 250" stroke-width="48"/>
+              <path d="M450 430 C380 390 335 345 280 280" stroke-width="20"/>
+              <path d="M452 430 C525 392 580 345 640 270" stroke-width="20"/>
+              <path d="M445 350 C360 315 290 260 215 185" stroke-width="15"/>
+              <path d="M455 350 C540 310 630 245 715 165" stroke-width="15"/>
+              <path d="M450 300 C420 235 388 190 340 120" stroke-width="13"/>
+              <path d="M455 300 C500 230 545 170 595 95" stroke-width="13"/>
+              <path d="M450 275 C450 215 450 155 450 80" stroke-width="13"/>
+              <path d="M390 390 C330 365 255 350 165 330" stroke-width="12"/>
+              <path d="M505 390 C570 360 650 330 765 310" stroke-width="12"/>
+              <path d="M380 310 C315 270 245 245 145 220" stroke-width="9"/>
+              <path d="M520 310 C595 260 685 230 785 190" stroke-width="9"/>
+            </g>
+          </svg>
+
+          <div class="trunk-solid"></div>
+          <div class="root root-a"></div><div class="root root-b"></div><div class="root root-c"></div>
+          <div class="redpackets" id="redPackets"></div>
+        </div>
+
+        <div class="ground">
+          <span></span>
+        </div>
+      </div>
+
+      <button id="shakeBtn" class="shake-btn">LẮC CÂY</button>
+      <p id="hintText" class="hint-text">Mỗi thiết bị được nhận tối đa 2 lượt mỗi ngày.</p>
+    </section>
+
+    <section class="bottom-grid">
+      <div class="panel guide-panel">
+        <h2>HƯỚNG DẪN</h2>
+        <div class="steps">
+          <div><b>1</b><span>Nhấn LẮC CÂY</span></div>
+          <div><b>2</b><span>Bao lì xì rơi xuống</span></div>
+          <div><b>3</b><span>Mở bao nhận thưởng</span></div>
+        </div>
+      </div>
+      <div class="panel history-panel">
+        <h2>LỊCH SỬ TRÚNG THƯỞNG</h2>
+        <div id="historyList" class="history-list">Chưa có lịch sử hôm nay.</div>
+      </div>
+    </section>
+
+    <section class="security-note">
+      <b>Lưu ý:</b> Khi nhận thưởng vui lòng chụp đầy đủ màn hình có thời gian, ID thiết bị, mã xác minh và kết quả trúng thưởng.
+    </section>
+  </main>
+
+  <div class="result-layer" id="resultLayer" aria-hidden="true">
+    <div class="fall-area" id="fallArea"></div>
+    <div class="open-card" id="openCard">
+      <div class="opened-envelope">
+        <div class="env-back"></div>
+        <div class="env-paper">
+          <span>CHÚC MỪNG</span>
+          <strong id="prizeText">0</strong>
+          <em>VND</em>
+          <small id="resultTime">--</small>
+        </div>
+        <div class="env-front"></div>
+        <div class="env-flap"></div>
+      </div>
+      <button id="closeResult">XÁC NHẬN</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
